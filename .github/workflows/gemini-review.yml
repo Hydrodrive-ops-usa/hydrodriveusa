@@ -1,0 +1,17 @@
+name: Gemini review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.user.type != 'Bot' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    uses: Hydrodrive-ops-usa/.github/.github/workflows/gemini-review.yml@main
+    secrets: inherit
